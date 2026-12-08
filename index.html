@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>Document</title>
+
+    <link rel="stylesheet" href="main.css">
+
+
+    <!-- MOBILE HEADER AND SIDEBAR INLINE CSS -->
+
+    <style>
+        .menu-icon {
+            display: none;
+        }
+
+        .close-btn,
+        .menu-overlay,
+        .sidebar-logo {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+
+            /* HEADER */
+
+            .header-item {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .header-item .logo {
+                display: block;
+                width: 45px;
+                height: 45px;
+                object-fit: cover;
+                border-radius: 50%;
+                flex-shrink: 0;
+                margin: 0;
+            }
+
+            .btn-menu {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 12px;
+                margin-left: auto;
+            }
+
+            .menu-icon {
+                display: block;
+                font-size: 28px;
+                background: none;
+                border: none;
+                color: white;
+                cursor: pointer;
+                padding: 0;
+            }
+
+            /* FULL SCREEN SIDEBAR */
+
+            .navigation {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 100%;
+                max-width: 100%;
+                height: 100vh;
+                height: 100dvh;
+                box-sizing: border-box;
+                background: #0e1722;
+                display: flex !important;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 100px 30px 30px;
+                gap: 25px;
+                z-index: 9999;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+
+            }
+
+            .navigation.active {
+                transform: translateX(0);
+            }
+
+            /* SIDEBAR LOGO */
+
+            .sidebar-logo {
+                display: block;
+                position: absolute;
+                top: 20px;
+                left: 30px;
+                width: 48px;
+                height: 48px;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 1px solid white;
+                object-position: center 15%;
+            }
+
+            /* CLOSE BUTTON */
+
+            .close-btn {
+                display: block;
+                position: absolute;
+                top: 25px;
+                right: 25px;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 28px;
+                cursor: pointer;
+            }
+
+            /* NAVIGATION LINKS */
+
+            .navigation a {
+                color: white;
+                font-size: 20px;
+                text-decoration: none;
+            }
+
+            /* OVERLAY */
+
+            .menu-overlay.active {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                height: 100dvh;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 9998;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <section class="header-section">
+
+        <header class="header-item">
+
+            <img class="logo" src="assets/Gemini_Generated_Image_f2olnjf2olnjf2ol.png" alt="logo">
+
+            <!-- NAVIGATION -->
+
+            <nav class="navigation" id="navigation">
+
+                <img class="sidebar-logo" src="assets/Gemini_Generated_Image_f2olnjf2olnjf2ol.png" alt="logo">
+
+                <button class="close-btn" type="button" onclick="closeMenu()">✕</button>
+
+                <a href="#Home" onclick="closeMenu()">Home</a>
+                <a href="#About" onclick="closeMenu()">About</a>
+                <a href="#Contact" onclick="closeMenu()">Contact</a>
+                <a href="#About" onclick="closeMenu()">Profile</a>
+                <a href="#Project" onclick="closeMenu()">Project</a>
+                <a href="#Skills" onclick="closeMenu()">Skills</a>
+
+            </nav>
+
+            <div class="btn-menu">
+
+                <a href="https://shadabs98537-ops.github.io/my-resume/CV.pdf" download>
+                    <button class="download-btn">
+                        Download | CV 📄
+                    </button>
+                </a>
+
+                <button class="menu-icon" type="button" onclick="toggleMenu()">☰</button>
+
+            </div>
+
+        </header>
+
+        <div class="menu-overlay" onclick="closeMenu()"></div>
+
+    </section>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section" id="Home">
+
+        <main class="main-content">
+
+            <img class="image-profile" src="assets/Gemini_Generated_Image_f2olnjf2olnjf2ol.png" alt="profile photo">
+
+            <h4> HELLO, MOHAMMAD SHADAB</h4>
+
+            <h1> Front End <span> Developer </span></h1>
+
+            <h2>Transforming Visions into Digital Realities</h2>
+            <div class="btn-menu">
+
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ss7476398@gmail.com">
+                    <button class="contact-btn">
+                        contact me !
+                    </button>
+                </a>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- PORTFOLIO SECTION -->
+
+    <section class="portfolio-section" id="About">
+
+        <div class="portfolio-heading">
+
+            <h1>My Portfolio</h1>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+        <div class="portfolio-content">
+
+            <div class="portfolio-text">
+
+                <p>
+                    My name is Mohammad Shadab. I am a passionate Front End Developer interested in building modern,
+                    responsive, and user-friendly websites. I have a good understanding of HTML and CSS, and I am
+                    currently learning JavaScript to improve my web development skills. I enjoy turning creative ideas
+                    into functional and visually appealing web designs that provide a smooth user experience.
+                </p>
+
+                <p>
+                    I am always eager to learn new technologies, improve my development skills, and take on new
+                    challenges. Through my projects and continuous learning, I aim to build innovative web applications
+                    and deliver quality results. My goal is to grow as a skilled Front End Developer while creating
+                    meaningful digital experiences.
+                </p>
+
+            </div>
+
+            <div class="portfolio-image">
+
+                <img src="assets/Gemini_Generated_Image_8rtzef8rtzef8rtz.png" alt="Profile Image">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- PROJECT SECTION -->
+
+    <section class="project-section" id="Project">
+
+        <div class="project-heading">
+            Project
+        </div>
+
+        <div class="project-container">
+
+            <div class="project-content">
+
+                <p class="project-label">Featured Project</p>
+
+                <h3 class="project-title">
+                    TONBOT - Trading Platform
+                </h3>
+
+                <div class="project-description">
+
+                    <p>
+                        TONBOT is a modern Forex and Stock Trading platform designed to help users explore financial
+                        markets and make smarter investment decisions. It provides a user-friendly interface with
+                        professional trading solutions, market insights, and investment opportunities. Whether users are
+                        beginners or experienced traders, TONBOT aims to deliver a smooth and secure trading experience.
+                    </p>
+
+                </div>
+
+                <p class="project-footer">
+                    HTML || CSS || JavaScript | Web Application |
+                    <a href="https://shadabs98537-ops.github.io/my-project/">Link</a>
+                </p>
+
+            </div>
+
+            <div class="project-image">
+
+                <img src="assets/AdobeExpressPhotos_64a6b485b5ee4ca187c012f624a4cc07_CopyEdited.png"
+                    alt="TONBOT TRADING">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERECT SECTION -->
+
+    <section class="interect-section">
+
+        <div class="interect-container">
+
+            <div class="interect-image">
+
+                <img src="assets/AdobeExpressPhotos_d84de0976963415881c798da3c2f3773_CopyEdited.png"
+                    alt="Interect Family App">
+
+            </div>
+
+            <div class="interect-content">
+
+                <p class="interect-label">Featured Project</p>
+
+                <h2 class="interect-title">
+                    FLIPKART E-COMMERCE CLONE
+                </h2>
+
+                <div class="interect-description">
+
+                    <p>
+                        Flipkart is a modern e-commerce website designed to provide users with a smooth and convenient
+                        online shopping experience. It features a clean navigation bar, product search functionality,
+                        multiple shopping categories, promotional banners, and exclusive sale offers. The website
+                        showcases a variety of products across different categories, making it easy for users to explore
+                        products and discover the latest deals.
+                    </p>
+
+                </div>
+
+                <p class="interect-footer">
+                    HTML || CSS || JavaScript |
+                    <a href="https://shadabs98537-ops.github.io/my-project-2/">Link</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHADAB SECTION -->
+
+    <section class="shadab-section">
+
+        <div class="shadab-container">
+
+            <div class="shadab-content">
+
+                <p class="shadab-label">Featured project</p>
+
+                <h2 class="shadab-title">
+                    Spice & Hearth - Restaurant
+                </h2>
+
+                <div class="shadab-description">
+
+                    <p>
+                        Spice &amp; Hearth is a modern restaurant and food ordering web platform designed to help diners
+                        explore freshly prepared dishes, browse menu categories, and place quick orders or book tables
+                        with ease. It features a clean, responsive layout with wood-fired classics, category filtering,
+                        family combo offers, and customer reviews. Whether users are ordering a quick meal or planning a
+                        group feast, Spice &amp; Hearth aims to deliver a smooth and appetizing ordering experience.
+                    </p>
+
+                </div>
+
+                <p class="shadab-footer">
+                    HTML || CSS || Responsive Layout |
+
+                    <a href="https://shadabs98537-ops.github.io/my-project-4/">Link</a>
+                </p>
+
+            </div>
+
+            <div class="shadab-image">
+
+                <img src="assets/AdobeExpressPhotos_ef0e460783a04210a1bfeff4ab4bc679_CopyEdited.png"
+                    alt="Spice & Hearth - Restaurant">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section class="skills-section" id="Skills">
+
+        <h2 class="skills-heading">
+            Skills & Experience
+        </h2>
+
+        <div class="skills-container">
+
+            <div class="skills-content">
+
+                <h3>Skills</h3>
+
+                <p>
+                    I specialize in front-end development, creating modern and responsive websites using HTML, CSS,
+                    JavaScript, and React.
+
+                    I focus on clean designs, attractive layouts, and smooth user experiences using Bootstrap.
+
+                    I also work with Git, GitHub, and npm to manage projects and improve my development workflow.
+
+                    I continuously learn new technologies to build better web applications.
+                </p>
+
+            </div>
+
+            <div class="skills-icons">
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-html5"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-css3-alt"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-js"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-react"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-bootstrap"></i>
+                </div>
+
+                <div class="skill-icon">
+                    <i class="fa-brands fa-npm"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact-section" id="Contact">
+
+        <div class="contact-container">
+
+            <div class="contact-content">
+
+                <h2 class="contact-title">
+                    Reach Out to me!
+                </h2>
+
+                <h3 class="contact-subtitle">
+                    DISCUSS A PROJECT OR JUST WANT TO SAY HI?
+                    MY INBOX IS OPEN FOR ALL
+                </h3>
+
+                <p class="contact-description">
+                    Front End Developer | Javascript | React -
+                    Crafting Seamless Tech Solutions for Businesses
+                </p>
+
+                <div class="contact-buttons">
+
+                    <div class="contact-location">
+                        📍 MORADABAD, INDIA
+                    </div>
+
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ss7476398@gmail.com&su=Portfolio%20Inquiry&body=Hi%20Mohammad%20Shadab,"
+                        target="_blank" rel="noopener noreferrer" class="contact-email">
+                        Email
+                    </a>
+
+                </div>
+
+                <div class="contact-social">
+
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ss7476398@gmail.com">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/shadab-saifi-16b228455/" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                    <a href="https://github.com/shadabs98537-ops" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                     
+                    </a>
+
+                   <a href="https://www.google.com/" target="_blank">
+                       <i class="fa-solid fa-globe"></i>
+                  </a>
+
+                </div>
+
+            </div>
+
+            <div class="contact-image">
+
+                <img src="assets/Gemini_Generated_Image_q0oj8sq0oj8sq0oj.png" alt="Profile Image">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+
+            document.querySelector(".navigation").classList.add("active");
+
+            document.querySelector(".menu-overlay").classList.add("active");
+
+        }
+
+        function closeMenu() {
+
+            document.querySelector(".navigation").classList.remove("active");
+
+            document.querySelector(".menu-overlay").classList.remove("active");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
